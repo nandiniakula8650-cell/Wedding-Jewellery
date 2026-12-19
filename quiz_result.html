@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+Quiz Result
+You scored {{ score }} / {{ total }}
+{% if passed %}
+Congratulations! You passed.
+
+Your 10% discount coupon:
+
+{{ coupon }}
+It has been saved to your dashboard and will be applied at checkout.
+
+{% else %}
+Good try! You need at least 2 correct answers to earn the coupon.
+
+{% endif %} Go to Dashboard
+{% endblock %}
