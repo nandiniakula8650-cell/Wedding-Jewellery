@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Wedding Jewelry Collection{% endblock %} {% block content %}
+TIMELESS SOUTH INDIAN TRADITION
+
+Celebrate your special day
+with heritage jewelry.
+Explore traditional designs inspired by South Indian weddings.
+
+{% if not session.get('email') %}Create Account{% endif %}
+Our Bridal Collection
+{% for p in products %}
+{{ p.name }}
+{{ p.category }}
+{{ p.name }}
+{{ p.description }}
+
+₹{{ "{:,}".format(p.price) }} {% if session.get('email') %}
+♡ Wishlist
+Add to Cart
+{% else %}
+Log in to save or add this item.
+
+{% endif %}
+{% endfor %}
+{% endblock %}
