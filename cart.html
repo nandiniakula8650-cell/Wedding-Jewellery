@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+Your Shopping Cart
+{% if items %} {% for item in items %}
+{{ item.product.name }}
+Qty: {{ item.quantity }} · ₹{{ "{:,}".format(item.subtotal) }}
+
+Remove
+{% endfor %}
+Subtotal: ₹{{ "{:,}".format(total) }}
+
+Coupon discount: −₹{{ "{:,}".format(discount) }}
+
+Payable: ₹{{ "{:,}".format(final_total) }}
+{% if not coupon %}
+Pass the Jewelry Quiz to earn 10% off.
+
+{% else %}
+Coupon applied: {{ coupon }}
+
+{% endif %}
+Place Demo Order
+This is a demo checkout; no payment is collected.
+{% else %}
+Your cart is empty. Explore jewelry.
+
+{% endif %}{% endblock %}
