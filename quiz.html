@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}
+South Indian Jewelry Quiz
+Answer at least 2 out of 3 questions correctly to earn a 10% coupon.
+
+{% for q in questions %}{% set qi = loop.index0 %}{{ loop.index }}. {{ q.q }}
+{% for option in q.options %} {{ option }}{% endfor %}
+{% endfor %}Submit Answers
+{% endblock %}
