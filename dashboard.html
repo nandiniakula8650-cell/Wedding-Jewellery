@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% block content %}
+Hello, {{ user.name }}!
+Welcome to your Sri Anandha Jewelers dashboard.
+
+Your reward coupon
+{% if user.coupon %}
+{{ user.coupon }}
+
+10% discount is applied at demo checkout.
+
+{% else %}
+No coupon yet. Pass the Jewelry Quiz to earn 10% off.
+
+Take the quiz{% endif %}
+Your orders
+{% if orders %}{% for o in orders|sort(attribute='created_at', reverse=true) %}
+Order {{ o.order_id[:8] }} · {{ o.status }}
+Total ₹{{ "{:,}".format(o.total) }} | Discount ₹{{ "{:,}".format(o.discount) }} | Payable ₹{{ "{:,}".format(o.amount_payable) }}
+
+{% endfor %}{% else %}
+You have no orders yet.
+
+{% endif %}{% endblock %}
