@@ -1,0 +1,6 @@
+Sri Anandha Jewelers
+Collection {% if session.get('email') %} WishlistCart Jewelry QuizDashboardLogout {% else %}LoginRegister{% endif %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}
+{{ message }}
+{% endfor %}{% endwith %} {% block content %}{% endblock %}
+© 2026 Sri Anandha Jewelers · South Indian Wedding Collection
