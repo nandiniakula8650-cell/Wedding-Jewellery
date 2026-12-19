@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+Your Wishlist
+{% if items %}
+{% for item in items %}{% set p=get_product(item.product_id) %}{% if p %}
+{{ p.name }}
+{{ p.name }}
+₹{{ "{:,}".format(p.price) }}
+Add to Cart
+Remove
+{% endif %}{% endfor %}
+{% else %}
+Your wishlist is empty. Browse the collection to save favourites.
+
+{% endif %}{% endblock %}
